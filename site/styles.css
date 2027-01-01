@@ -44,6 +44,7 @@ body {
     background: var(--paper) var(--grain);
     color: var(--ink);
     font: 1.125rem/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    overflow-wrap: anywhere;
 }
 
 /* Main content wrapper to push footer down */
@@ -66,16 +67,6 @@ img {
 .screenshot,
 img.feature-image {
     border-radius: clamp(0.5rem, 1vw, 0.875rem);
-}
-
-.screenshot,
-dfn button {
-    padding: 0;
-    border: 0;
-    color: inherit;
-    background: none;
-    font: inherit;
-    letter-spacing: inherit;
 }
 
 .screenshot {
@@ -108,13 +99,13 @@ nav,
 .footer-links,
 .social-links {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: clamp(1rem, 3vw, 3rem);
 }
 
 nav {
     justify-content: space-between;
-    flex-wrap: wrap;
     padding-block: 1.45rem;
     border-bottom: var(--rule);
 }
@@ -151,7 +142,7 @@ nav {
 }
 
 /* Theme toggle switch */
-.theme-toggle {
+.theme-toggle:not([hidden]) {
     display: grid;
     place-items: center;
     cursor: pointer;
@@ -203,16 +194,17 @@ h2 {
 }
 
 h1 {
-    font-size: 11.7cqw;
+    font-size: max(2rem, 11.7cqw);
     line-height: 1.05;
 }
 
 .not-found h1 {
-    font-size: 15cqw;
+    font-size: max(2.625rem, 15cqw);
 }
 
 h1 span {
-    white-space: nowrap;
+    display: inline-block;
+    max-width: 100%;
 }
 
 .hero-text p {
@@ -231,6 +223,13 @@ h1 span {
 
 .hero-image img {
     width: 100%;
+}
+
+.hero-image .demo-toggle {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    transform: translate(25%, 30%);
 }
 
 .not-found .hero-image img {
@@ -402,6 +401,7 @@ h1 span {
 
 .btn {
     display: inline-flex;
+    max-width: 100%;
     align-items: center;
     gap: 1em;
     font-size: 1.0625rem;
@@ -421,6 +421,7 @@ h1 span {
 
 .btn-primary::after {
     content: "";
+    flex-shrink: 0;
     width: 0.95em;
     height: 0.95em;
     background: currentColor;
@@ -466,17 +467,20 @@ h1 span {
     background: #193e9d var(--grain);
 }
 
-.reversed .feature-content {
-    order: -1;
+@media (width > 50rem) {
+    .feature-item:not(.reversed) .screenshot {
+        grid-area: 1 / 1;
+    }
 }
 
 .feature-content {
+    container-type: inline-size;
     max-width: 45ch;
     text-wrap: pretty;
 }
 
 h2 {
-    font-size: clamp(2.75rem, 4.3vw, 4rem);
+    font-size: min(20cqw, clamp(2.75rem, 4.3vw, 4rem));
     margin-bottom: 1.5rem;
 }
 
@@ -491,6 +495,14 @@ dfn {
 
 dfn button {
     cursor: help;
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    background: none;
+    font: inherit;
+    letter-spacing: inherit;
+    overflow-wrap: anywhere;
     text-decoration: underline dotted 0.045em;
     text-underline-offset: 0.12em;
 }
@@ -510,6 +522,13 @@ dfn [role="tooltip"] {
     white-space: nowrap;
     background: var(--ink);
     color: var(--paper);
+}
+
+/* Keep the space between the term and its definition hoverable. */
+dfn [role="tooltip"]::before {
+    content: "";
+    position: absolute;
+    inset: -0.375rem 0 100%;
 }
 
 .feature-content p + p {
@@ -562,7 +581,8 @@ html:has(#image-viewer[open]) {
 }
 
 #image-viewer {
-    --image-height: calc(100dvh - 9rem);
+    /* Leave room for the controls above the centered image at any text size. */
+    --image-height: calc(100dvh - 144px);
     --link: var(--gold);
     max-width: calc(100% - 2rem);
     overflow: visible;
@@ -576,6 +596,12 @@ html:has(#image-viewer[open]) {
     background: rgb(9 12 24 / 94%);
 }
 
+@media (forced-colors: active) {
+    #image-viewer::backdrop {
+        background: Canvas;
+    }
+}
+
 .viewer-image {
     max-height: var(--image-height);
     overflow: auto;
@@ -583,6 +609,7 @@ html:has(#image-viewer[open]) {
 }
 
 .viewer-image img {
+    width: auto;
     max-width: none;
 }
 
@@ -593,34 +620,47 @@ html:has(#image-viewer[open]) {
 
 .viewer-controls {
     position: fixed;
-    top: 0.75rem;
-    right: 1rem;
+    top: 12px;
+    right: 16px;
     display: flex;
-    gap: 0.75rem;
+    gap: 12px;
 }
 
+.demo-toggle:not([hidden]),
 .viewer-controls button:not([hidden]) {
-    width: 2.75rem;
-    height: 2.75rem;
+    width: 44px;
+    height: 44px;
     display: grid;
     place-items: center;
     padding: 0;
     border: var(--rule);
     border-radius: 50%;
     background: #090c18;
-    color: inherit;
+    color: #fff6dd;
     cursor: pointer;
 }
 
+.demo-toggle:hover,
 .viewer-controls button:hover {
-    color: var(--gold);
+    color: #ffcb53;
 }
 
-.viewer-controls button::before,
-.viewer-controls button::after {
+.demo-toggle::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    background: currentColor;
+}
+
+.demo-toggle:not(.playing)::before {
+    clip-path: polygon(15% 0, 100% 50%, 15% 100%);
+}
+
+.viewer-controls :is(.zoom, .close)::before,
+.viewer-controls :is(.zoom, .close)::after {
     content: "";
     grid-area: 1 / 1;
-    width: 1.125rem;
+    width: 18px;
     height: 2px;
     background: currentColor;
 }
@@ -687,7 +727,6 @@ footer {
     }
 
     .feature-content {
-        order: -1;
         max-width: 56ch;
     }
 
@@ -702,7 +741,7 @@ footer {
 
 @media (max-width: 38rem) {
     .used-by h2 {
-        font-size: min(10vw, 2.75rem);
+        font-size: clamp(2rem, 10vw, 2.75rem);
     }
 
     nav,
@@ -715,14 +754,14 @@ footer {
     }
 
     .logo a {
-        font-size: 6.2vw;
+        font-size: max(1.25rem, 6.2vw);
     }
 
     .nav-link {
         font-size: clamp(0.75rem, 3.5vw, 1rem);
     }
 
-    .theme-toggle {
+    .theme-toggle:not([hidden]) {
         width: 2rem;
         height: 2rem;
     }
@@ -754,5 +793,9 @@ footer {
         flex-direction: column;
         text-align: center;
         gap: 1.5rem;
+    }
+
+    .footer-links {
+        justify-content: center;
     }
 }

@@ -13,8 +13,8 @@
     <meta property="og:title" content="zizmor - Static Analysis for GitHub Actions">
     <meta property="og:description" content="Find and fix potential vulnerabilities in your GitHub workflows and action definitions with zizmor's powerful static analysis.">
     <meta property="og:image" content="https://zizmor.sh/assets/zizmor-demo.gif">
-    <meta property="og:image:width" content="783">
-    <meta property="og:image:height" content="634">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="800">
     <meta property="og:site_name" content="zizmor">
 
     <meta property="twitter:card" content="summary_large_image">
@@ -46,7 +46,7 @@
                 <div class="nav-links">
                     <a href="https://docs.zizmor.sh" class="nav-link">Documentation</a>
                     <a href="https://github.com/zizmorcore/zizmor" class="nav-link">GitHub</a>
-                    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle light/dark mode">
+                    <button id="theme-toggle" type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false" hidden>
                         <svg xmlns="http://www.w3.org/2000/svg" class="theme-toggle-icon" viewBox="0 0 24 24">
                             <title>Toggle between light and dark themes</title>
                             <path fill="currentColor" d="M7.5,2C5.71,3.15 4.5,5.18 4.5,7.5C4.5,9.82 5.71,11.85 7.53,13C4.46,13 2,10.54 2,7.5A5.5,5.5 0 0,1 7.5,2M19.07,3.5L20.5,4.93L4.93,20.5L3.5,19.07L19.07,3.5M12.89,5.93L11.41,5L9.97,6L10.39,4.3L9,3.24L10.75,3.12L11.33,1.47L12,3.1L13.73,3.13L12.38,4.26L12.89,5.93M9.59,9.54L8.43,8.81L7.31,9.59L7.65,8.27L6.56,7.44L7.92,7.35L8.37,6.06L8.88,7.33L10.24,7.36L9.19,8.23L9.59,9.54M19,13.5A5.5,5.5 0 0,1 13.5,19C12.28,19 11.15,18.6 10.24,17.93L17.93,10.24C18.6,11.15 19,12.28 19,13.5M14.6,20.08L17.37,18.93L17.13,22.28L14.6,20.08M18.93,17.38L20.08,14.61L22.28,17.15L18.93,17.38M20.08,12.42L18.94,9.64L22.28,9.88L20.08,12.42M9.63,18.93L12.4,20.08L9.87,22.27L9.63,18.93Z" />
@@ -77,9 +77,10 @@
                             <span class="streak"></span>
                             <span class="stars"></span>
                         </div>
-                        <button type="button" class="screenshot" aria-haspopup="dialog" aria-label="Enlarge zizmor demo">
-                            <img src="assets/zizmor-demo.gif" alt="zizmor in action" class="feature-image">
-                        </button>
+                        <a class="screenshot" href="assets/zizmor-demo.gif" aria-label="Enlarge zizmor demo">
+                            <img src="assets/zizmor-demo-still.gif" alt="zizmor in action" width="1200" height="800" class="feature-image">
+                        </a>
+                        <button type="button" class="demo-toggle" aria-label="Play demo" hidden></button>
                     </div>
                 </div>
             </div>
@@ -88,9 +89,6 @@
         <section class="features">
             <div class="container">
                 <div class="feature-item">
-                    <button type="button" class="screenshot" aria-haspopup="dialog" aria-label="Enlarge auditor output">
-                        <img src="assets/auditor.png" alt="A screenshot of zizmor running with the auditor persona" class="feature-image">
-                    </button>
                     <div class="feature-content">
                         <h2>Audit your <dfn title="butt">tokhes</dfn> off</h2>
                         <p>
@@ -103,12 +101,12 @@
                             in our documentation.
                         </p>
                     </div>
+                    <a class="screenshot" href="assets/auditor.png" aria-label="Enlarge auditor output">
+                        <img src="assets/auditor.png" alt="A screenshot of zizmor running with the auditor persona" width="1448" height="412" class="feature-image">
+                    </a>
                 </div>
 
                 <div class="feature-item reversed">
-                    <button type="button" class="screenshot" aria-haspopup="dialog" aria-label="Enlarge GitHub code scanning result">
-                        <img src="assets/github-code-scanning.png" alt="A screenshot of GitHub code scanning showing a result from zizmor" class="feature-image">
-                    </button>
                     <div class="feature-content">
                         <h2>No context switching</h2>
                         <p>
@@ -122,12 +120,12 @@
                             for integration into your CI/CD.
                         </p>
                     </div>
+                    <a class="screenshot" href="assets/github-code-scanning.png" aria-label="Enlarge GitHub code scanning result">
+                        <img src="assets/github-code-scanning.png" alt="A screenshot of GitHub code scanning showing a result from zizmor" width="2302" height="1086" class="feature-image">
+                    </a>
                 </div>
 
                 <div class="feature-item">
-                    <button type="button" class="screenshot" aria-haspopup="dialog" aria-label="Enlarge offline output">
-                        <img src="assets/zizmor-offline.png" alt="placeholder" class="feature-image">
-                    </button>
                     <div class="feature-content">
                         <h2>Offline-native</h2>
                         <p>
@@ -139,6 +137,9 @@
                             even if you have a <code>GH_TOKEN</code> set.
                         </p>
                     </div>
+                    <a class="screenshot" href="assets/zizmor-offline.png" aria-label="Enlarge offline output">
+                        <img src="assets/zizmor-offline.png" alt="zizmor reporting excessive permissions and a dangerous trigger while running offline" width="1600" height="1256" class="feature-image">
+                    </a>
                 </div>
 
                 <!-- <div class="feature-item reversed">
@@ -160,20 +161,20 @@
             <div class="container">
                 <h2>Used by <dfn title="big shots">makhers</dfn>*</h2>
                 <div class="logo-grid">
-                    <img src="https://github.com/astral-sh.png" alt="Astral logo" class="logo-placeholder">
-                    <img src="https://github.com/conda.png" alt="Conda logo" class="logo-placeholder">
-                    <img src="https://github.com/grafana.png" alt="Grafana logo" class="logo-placeholder">
-                    <img src="https://github.com/microsoft.png" alt="Microsoft logo" class="logo-placeholder">
-                    <img src="https://github.com/mongodb.png" alt="MongoDB logo" class="logo-placeholder">
-                    <img src="https://github.com/psf.png" alt="Python Software Foundation logo" class="logo-placeholder">
-                    <img src="https://github.com/apache.png" alt="Apache logo" class="logo-placeholder">
-                    <img src="https://github.com/DataDog.png" alt="DataDog logo" class="logo-placeholder">
-                    <img src="https://github.com/docker.png" alt="Docker logo" class="logo-placeholder">
-                    <img src="https://github.com/Homebrew.png" alt="Homebrew logo" class="logo-placeholder">
-                    <img src="https://github.com/huggingface.png" alt="Hugging Face logo" class="logo-placeholder">
-                    <img src="https://github.com/rustls.png" alt="Rustls logo" class="logo-placeholder">
-                    <img src="https://github.com/sigstore.png" alt="Sigstore logo" class="logo-placeholder">
-                    <img src="https://github.com/WordPress.png" alt="WordPress logo" class="logo-placeholder">
+                    <img src="https://github.com/astral-sh.png" alt="Astral logo" width="60" height="60" class="logo-placeholder">
+                    <img src="https://github.com/conda.png" alt="Conda logo" width="60" height="60" class="logo-placeholder">
+                    <img src="https://github.com/grafana.png" alt="Grafana logo" width="60" height="60" class="logo-placeholder">
+                    <img src="https://github.com/microsoft.png" alt="Microsoft logo" width="60" height="60" class="logo-placeholder">
+                    <img src="https://github.com/mongodb.png" alt="MongoDB logo" width="60" height="60" class="logo-placeholder">
+                    <img src="https://github.com/psf.png" alt="Python Software Foundation logo" width="60" height="60" class="logo-placeholder">
+                    <img src="https://github.com/apache.png" alt="Apache logo" width="60" height="60" class="logo-placeholder">
+                    <img src="https://github.com/DataDog.png" alt="DataDog logo" width="60" height="60" class="logo-placeholder">
+                    <img src="https://github.com/docker.png" alt="Docker logo" width="60" height="60" class="logo-placeholder">
+                    <img src="https://github.com/Homebrew.png" alt="Homebrew logo" width="60" height="60" class="logo-placeholder">
+                    <img src="https://github.com/huggingface.png" alt="Hugging Face logo" width="60" height="60" class="logo-placeholder">
+                    <img src="https://github.com/rustls.png" alt="Rustls logo" width="60" height="60" class="logo-placeholder">
+                    <img src="https://github.com/sigstore.png" alt="Sigstore logo" width="60" height="60" class="logo-placeholder">
+                    <img src="https://github.com/WordPress.png" alt="WordPress logo" width="60" height="60" class="logo-placeholder">
                 </div>
                 <p class="disclaimer">* Use does not imply endorsement. But we hope they like it!</p>
             </div>
