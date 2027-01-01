@@ -85,24 +85,28 @@ const demoLink = document.querySelector(".hero-image .screenshot");
 const demoToggle = document.querySelector(".demo-toggle");
 
 if (demoLink) {
-  const image = demoLink.querySelector("img");
   // The still is the last frame of the GIF, with the results visible.
-  const still = image.src;
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const animation = demoLink.querySelector("source");
+  const autoplay = window.matchMedia(animation.media);
 
   function setPlaying(playing) {
-    image.src = playing ? demoLink.href : still;
-    if (viewer.contains(demoToggle)) {
-      viewer.querySelector("img").src = image.src;
+    // Changing a matching <source> can trigger a second download.
+    if (window.matchMedia(animation.media).matches !== playing) {
+      animation.media = playing ? "all" : "not all";
+      if (viewer.contains(demoToggle)) {
+        viewer.querySelector("source").media = animation.media;
+      }
     }
     demoToggle.classList.toggle("playing", playing);
     demoToggle.setAttribute("aria-label", playing ? "Stop demo" : "Play demo");
   }
 
-  setPlaying(!reducedMotion.matches);
+  setPlaying(autoplay.matches);
   demoToggle.hidden = false;
-  demoToggle.addEventListener("click", () => setPlaying(image.src === still));
-  reducedMotion.addEventListener("change", (event) => setPlaying(!event.matches));
+  demoToggle.addEventListener("click", () => {
+    setPlaying(!demoToggle.classList.contains("playing"));
+  });
+  autoplay.addEventListener("change", (event) => setPlaying(event.matches));
 }
 
 if (viewer && typeof viewer.showModal === "function") {
@@ -135,7 +139,7 @@ if (viewer && typeof viewer.showModal === "function") {
         return;
       }
       event.preventDefault();
-      viewport.replaceChildren(link.querySelector("img").cloneNode());
+      viewport.replaceChildren(link.querySelector("picture, img").cloneNode(true));
       if (link === demoLink) controls.prepend(demoToggle);
       viewer.showModal();
       // Start at full resolution on phones so the terminal text is legible.
